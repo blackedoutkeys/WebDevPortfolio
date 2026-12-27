@@ -187,10 +187,11 @@ export const projects: Project[] = [
     kind: "Internal tool",
     summary: "One support inbox for every product I run, replacing a paid ticketing service.",
     problem:
-      "Several products mean several support inboxes, and that's how messages get lost. This brings them together, with customers writing in by plain email and no account to create.",
+      "Several products mean several support inboxes, and that's how messages get lost. This brings them together. Customers just send an email, and there's no password for them to remember.",
     built: [
-      "Incoming email received and stored for each project",
-      "Agent accounts limited to the projects they're assigned",
+      "Emails that become tickets, sorted by project",
+      "A customer portal for each project, opened with an emailed link",
+      "Agent accounts with two-step sign-in, limited to the projects they're assigned",
       "Response times counted in business hours, skipping weekends and holidays",
     ],
     role: "Designed and built by me.",
@@ -198,9 +199,27 @@ export const projects: Project[] = [
       title: "Never losing a message",
       body: "Email delivery can fail halfway. A recovery job retries failed messages and picks up missed ones, without storing the same email twice.",
     },
-    tech: ["Next.js", "React", "TypeScript", "Postgres", "Drizzle", "Resend"],
+    tech: ["Next.js", "React", "TypeScript", "Postgres", "Drizzle", "Better Auth", "Resend", "Railway"],
     liveUrl: "",
-    screenshot: "",
+    status: "Live, private access",
+    screenshot: "/projects/ticketing/tickets.png",
+    gallery: [
+      {
+        src: "/projects/ticketing/ticket.png",
+        alt: "A ticket about a delivery address, with the conversation, a reply box and the ticket's status and customer beside it",
+        caption: "Read the conversation, reply and set the status in one place.",
+      },
+      {
+        src: "/projects/ticketing/customer.png",
+        alt: "The same ticket in the customer's portal, marked as waiting for their reply",
+        caption: "Customers see the same ticket in plainer words.",
+      },
+      {
+        src: "/projects/ticketing/unsorted.png",
+        alt: "An unsorted ticket with a menu for choosing which project it belongs to",
+        caption: "Email sent to the wrong address still gets seen and sorted.",
+      },
+    ],
     colors: { bg: "#9fd8c4", ink: "#0b3236", pop: "#ff6b52" },
   },
 ];
