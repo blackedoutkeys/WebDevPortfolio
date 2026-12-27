@@ -1,0 +1,21 @@
+{
+	admin off
+	persist_config off
+	auto_https off
+	servers {
+		trusted_proxies static 0.0.0.0/0 ::/0
+	}
+}
+
+:{$PORT:3000} {
+	root * /srv
+	encode zstd gzip
+
+	@assets path /assets/*
+	header @assets Cache-Control "public, max-age=31536000, immutable"
+	header X-Content-Type-Options nosniff
+
+	# Project pages are routes in the app, so unknown paths get index.html.
+	try_files {path} /index.html
+	file_server
+}
