@@ -22,6 +22,8 @@ export type Project = {
   tech: string[];
   /** Leave empty to show `status` instead of a link. */
   liveUrl: string;
+  /** Replaces "Open the live app" on the button. */
+  liveLabel?: string;
   status?: "In development" | "Coming soon" | "Live, private access";
   /** Real usage, shown on the card and project page. */
   usage?: string;
@@ -75,6 +77,46 @@ export const projects: Project[] = [
       },
     ],
     colors: { bg: "#ffd136", ink: "#1e4d82", pop: "#eb2120" },
+  },
+  {
+    slug: "good-dog",
+    name: "Good Dog",
+    kind: "Demo project",
+    summary: "Online booking for a mobile dog groomer. The business is made up, but the app works, so try both sides of it.",
+    problem:
+      "A groomer can't answer the phone with a wet dog in the tub. Good Dog lets customers book and pay a deposit on their own, and the day's schedule fills itself in. The same idea fits cleaners, detailers and repair companies.",
+    built: [
+      "Booking with prices and times that adjust to the dog",
+      "Card deposits and refunds through Stripe, in test mode so no real money moves",
+      "An owner's calendar for moving visits, cancelling them and blocking time off",
+    ],
+    role: "Designed and built by me.",
+    hard: {
+      title: "Never booked twice",
+      body: "Two people can tap the same time at the same moment. The database itself refuses the second booking, and it counts the drive between visits too.",
+    },
+    tech: ["Next.js", "React", "TypeScript", "Postgres", "Drizzle", "Tailwind CSS", "Stripe", "Railway"],
+    liveUrl: "https://demo.1upengineering.com",
+    liveLabel: "Try it yourself",
+    screenshot: "/projects/good-dog/cover.jpg",
+    gallery: [
+      {
+        src: "/projects/good-dog/owner.jpg",
+        alt: "The owner's calendar for one day, with a new booking for Maple selected and its details beside it",
+        caption: "A new booking lands on the owner's calendar, deposit already paid.",
+      },
+      {
+        src: "/projects/good-dog/book.jpg",
+        alt: "The booking form with a full groom and a time chosen, and a summary showing the total and deposit",
+        caption: "Customers only see times that really fit.",
+      },
+      {
+        src: "/projects/good-dog/confirmed.jpg",
+        alt: "A confirmation page for Maple with previews of the email and text message",
+        caption: "The confirmation email and reminder text, shown as previews.",
+      },
+    ],
+    colors: { bg: "#8ed1fc", ink: "#14284b", pop: "#d9f24b" },
   },
   {
     slug: "pathward",
@@ -164,6 +206,7 @@ export const projects: Project[] = [
 ];
 
 export const services = [
+  { name: "Booking and payments", body: "Let customers book and pay online while you get on with the work.", proof: "good-dog" },
   { name: "Web apps", body: "Customer portals, platforms and products, from first sketch to launch.", proof: "cohd" },
   { name: "Mobile apps", body: "One codebase for iPhone and Android.", proof: "kith" },
   { name: "Internal tools", body: "Software that replaces the spreadsheet, or the subscription, your team has outgrown.", proof: "ticketing" },

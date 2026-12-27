@@ -45,7 +45,7 @@ export function ProjectMap() {
         </svg>
         <motion.div
           aria-hidden="true"
-          className="pointer-events-none absolute z-10"
+          className="pointer-events-none absolute z-10 w-0"
           initial={false}
           animate={{ left: `${spots[selected].x}%`, top: `${spots[selected].y}%` }}
           transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 130, damping: 17 }}
@@ -63,8 +63,8 @@ export function ProjectMap() {
             aria-controls="project-panel"
             tabIndex={i === selected ? 0 : -1}
             onClick={() => setSelected(i)}
-            className="group absolute flex w-1/4 -translate-x-1/2 -translate-y-6 flex-col items-center gap-2 pt-1"
-            style={{ left: `${spots[i].x}%`, top: `${spots[i].y}%` }}
+            className="group absolute flex -translate-x-1/2 -translate-y-6 flex-col items-center gap-2 pt-1"
+            style={{ left: `${spots[i].x}%`, top: `${spots[i].y}%`, width: `${100 / projects.length}%` }}
           >
             <span
               className={`size-11 rounded-xl border-[5px] border-night transition-colors ${

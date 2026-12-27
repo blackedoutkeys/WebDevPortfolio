@@ -22,7 +22,7 @@ export function ProjectPage() {
           <h1 className="text-5xl leading-tight sm:text-7xl">{project.name}</h1>
           <p className="mt-4 max-w-[46ch] text-xl leading-relaxed">{project.summary}</p>
         </div>
-        <div className="md:justify-self-end"><LiveLink project={project} /></div>
+        <div className="md:justify-self-end"><LiveLink project={project} prominent={!!project.liveLabel} /></div>
       </div>
 
       <Poster project={project} className="mt-10" />
