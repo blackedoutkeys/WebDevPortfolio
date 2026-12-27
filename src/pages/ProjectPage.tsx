@@ -55,12 +55,12 @@ export function ProjectPage() {
       {project.gallery && (
         <section className="mt-20">
           <h2 className="text-2xl sm:text-3xl">A look inside</h2>
-          <p className="mt-3 text-haze">Names and companies in these screenshots are made up.</p>
-          <div className="mt-8 grid gap-x-8 gap-y-10 md:grid-cols-2">
+          <p className="mt-3 text-haze">The people, companies and venues in these screenshots are made up.</p>
+          <div className={`mt-8 grid gap-x-8 gap-y-10 ${project.phoneGallery ? "sm:grid-cols-3" : "md:grid-cols-2"}`}>
             {project.gallery.map((shot) => (
-              <figure key={shot.src} className="md:first:col-span-2">
+              <figure key={shot.src} className={project.phoneGallery ? "mx-auto w-full max-w-72 sm:max-w-none" : "md:first:col-span-2"}>
                 <a href={shot.src} target="_blank" rel="noreferrer" className="block">
-                  <img src={shot.src} alt={shot.alt} loading="lazy" className="aspect-[16/9] w-full rounded-2xl object-cover object-top" />
+                  <img src={shot.src} alt={shot.alt} loading="lazy" className={`w-full rounded-2xl object-cover object-top ${project.phoneGallery ? "aspect-[750/1408]" : "aspect-[16/9]"}`} />
                   <span className="sr-only">Open full size in a new tab</span>
                 </a>
                 <figcaption className="mt-3 text-lg">{shot.caption}</figcaption>

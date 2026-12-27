@@ -29,6 +29,8 @@ export type Project = {
   screenshot: string;
   /** More screenshots for the project page. Use made-up people and companies only. */
   gallery?: { src: string; alt: string; caption: string }[];
+  /** Set for tall phone screenshots, shown three across. */
+  phoneGallery?: boolean;
   colors: { bg: string; ink: string; pop: string };
 };
 
@@ -116,7 +118,25 @@ export const projects: Project[] = [
     tech: ["React Native", "Expo", "TypeScript", "Supabase", "Postgres", "PostGIS"],
     liveUrl: "",
     status: "Coming soon",
-    screenshot: "",
+    screenshot: "/projects/kith/cover.png",
+    phoneGallery: true,
+    gallery: [
+      {
+        src: "/projects/kith/discover.png",
+        alt: "A profile card for Elena showing four shared interests, a rounded distance and a Wave button",
+        caption: "See what you have in common before you say hello.",
+      },
+      {
+        src: "/projects/kith/events.png",
+        alt: "A list of nearby meetups with dates, spaces left and which friends are going",
+        caption: "Find small plans nearby, and see which friends are going.",
+      },
+      {
+        src: "/projects/kith/chat.png",
+        alt: "A chat arranging a board game night, with a prompt asking if the two people have met up yet",
+        caption: "Make a plan, then tell Kith if you met up.",
+      },
+    ],
     colors: { bg: "#e4572e", ink: "#fff8f0", pop: "#ffd9a0" },
   },
   {
