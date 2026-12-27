@@ -27,10 +27,53 @@ export type Project = {
   usage?: string;
   /** Put images in /public/projects and set this to e.g. "/projects/pathward.jpg". */
   screenshot: string;
+  /** More screenshots for the project page. Use made-up people and companies only. */
+  gallery?: { src: string; alt: string; caption: string }[];
   colors: { bg: string; ink: string; pop: string };
 };
 
 export const projects: Project[] = [
+  {
+    slug: "cohd",
+    name: "Cohd",
+    kind: "Web app",
+    summary: "A learning portal where cohorts take a course together and coaches keep everyone on track.",
+    problem:
+      "Group courses scatter fast: lessons in one place, attendance in another, reminders in someone's inbox. Cohd gives participants, coaches and admins one place to run the whole program.",
+    built: [
+      "Courses, lessons, quizzes, reflections and graduation certificates",
+      "Attendance, scheduling and cohort reports for the people running it",
+      "Email and text reminders that participants opt into",
+    ],
+    role: "Designed and built by me.",
+    hard: {
+      title: "One curriculum, many cohorts",
+      body: "Cohorts first shared a single course, so one group's changes could touch another's. I gave each cohort its own curriculum and carried existing participants' work across.",
+    },
+    tech: ["Next.js", "React", "TypeScript", "Postgres", "Drizzle", "S3 storage", "Railway"],
+    liveUrl: "",
+    status: "Live, private access",
+    usage: "50 active cohorts across 9 companies",
+    screenshot: "/projects/cohd/admin.png",
+    gallery: [
+      {
+        src: "/projects/cohd/cohort.png",
+        alt: "A cohort page with the weekly curriculum on the left and an email composer on the right",
+        caption: "Plan the course and message the group from one page.",
+      },
+      {
+        src: "/projects/cohd/attendance.png",
+        alt: "An attendance list with present and absent buttons and a button to email absentees",
+        caption: "Take attendance, then email everyone who missed it.",
+      },
+      {
+        src: "/projects/cohd/quiz.png",
+        alt: "A quiz review queue with submissions awaiting review at the top",
+        caption: "See what needs review first.",
+      },
+    ],
+    colors: { bg: "#ffd136", ink: "#1e4d82", pop: "#eb2120" },
+  },
   {
     slug: "pathward",
     name: "Pathward",
@@ -101,7 +144,7 @@ export const projects: Project[] = [
 ];
 
 export const services = [
-  { name: "Web apps", body: "Customer portals, platforms and products, from first sketch to launch.", proof: "pathward" },
+  { name: "Web apps", body: "Customer portals, platforms and products, from first sketch to launch.", proof: "cohd" },
   { name: "Mobile apps", body: "One codebase for iPhone and Android.", proof: "kith" },
   { name: "Internal tools", body: "Software that replaces the spreadsheet, or the subscription, your team has outgrown.", proof: "ticketing" },
 ];

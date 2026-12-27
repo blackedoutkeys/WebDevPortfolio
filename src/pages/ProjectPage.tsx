@@ -52,6 +52,24 @@ export function ProjectPage() {
         </dl>
       </div>
 
+      {project.gallery && (
+        <section className="mt-20">
+          <h2 className="text-2xl sm:text-3xl">A look inside</h2>
+          <p className="mt-3 text-haze">Names and companies in these screenshots are made up.</p>
+          <div className="mt-8 grid gap-x-8 gap-y-10 md:grid-cols-2">
+            {project.gallery.map((shot) => (
+              <figure key={shot.src} className="md:first:col-span-2">
+                <a href={shot.src} target="_blank" rel="noreferrer" className="block">
+                  <img src={shot.src} alt={shot.alt} loading="lazy" className="aspect-[16/9] w-full rounded-2xl object-cover object-top" />
+                  <span className="sr-only">Open full size in a new tab</span>
+                </a>
+                <figcaption className="mt-3 text-lg">{shot.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
+
       <div className="mt-20 flex flex-wrap gap-5">
         <Link to={`/projects/${next.slug}`} className="key key-sun">Next project: {next.name}</Link>
         <Link to="/#contact" className="key key-dark">Start a project</Link>
